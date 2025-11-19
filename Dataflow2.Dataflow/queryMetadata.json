@@ -1,0 +1,65 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {},
+  "name": "Dataflow2",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "Raw_Product_Data": {
+      "queryId": "d035db2d-8c1c-4534-9396-f6fc0c0b86ff",
+      "queryName": "Raw_Product_Data",
+      "loadEnabled": false
+    },
+    "Raw_Store_Data": {
+      "queryId": "c676b911-b2e5-4484-8820-7642c1fb0512",
+      "queryName": "Raw_Store_Data",
+      "loadEnabled": false
+    },
+    "Raw_Sales_Transactions": {
+      "queryId": "1ea2e468-299a-43cd-a1c1-374b8526fa3b",
+      "queryName": "Raw_Sales_Transactions",
+      "loadEnabled": false
+    },
+    "Raw_Date_Data": {
+      "queryId": "a5e0898d-e341-40cd-a531-acfb4685fa35",
+      "queryName": "Raw_Date_Data",
+      "loadEnabled": false
+    },
+    "Raw_Product_Data_DataDestination": {
+      "queryId": "1d4dd9d7-5291-4a1d-b2c6-2176c6b108d5",
+      "queryName": "Raw_Product_Data_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "Raw_Store_Data_DataDestination": {
+      "queryId": "9616ba28-9869-4b66-be9e-54dd03c8cfb6",
+      "queryName": "Raw_Store_Data_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "Raw_Sales_Transactions_DataDestination": {
+      "queryId": "81f1e8c0-cc9a-4696-8018-2228775a4f29",
+      "queryName": "Raw_Sales_Transactions_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "Raw_Date_Data_DataDestination": {
+      "queryId": "ce7324f0-400a-404c-ade3-2efbef5ca8e2",
+      "queryName": "Raw_Date_Data_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "https://www.dropbox.com/scl/fi/w1d107gy1xqo498y6krok/Raw_Sales_Data.xlsx?rlkey=sl2w4j0hnqguax6k99y0e6xf8&st=asbwfj6h&dl=1",
+      "kind": "Web",
+      "connectionId": "{\"ClusterId\":\"22b456ef-22b3-41a3-886e-1a64507eaaa1\",\"DatasourceId\":\"8e8efaa9-32a6-4828-a783-a6a26a1dae3d\"}"
+    },
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"22b456ef-22b3-41a3-886e-1a64507eaaa1\",\"DatasourceId\":\"522a062d-6bca-458a-bec4-c6d2d38de31c\"}"
+    }
+  ]
+}

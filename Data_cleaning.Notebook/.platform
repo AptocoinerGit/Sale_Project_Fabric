@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "Data_cleaning"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7afb6a01-6850-bbdf-428c-41b4a77c7c33"
+  }
+}
