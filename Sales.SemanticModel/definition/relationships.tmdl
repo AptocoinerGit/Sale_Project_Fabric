@@ -1,0 +1,17 @@
+relationship 8437026d-20b7-4665-880f-4b219786c7bb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Date.date_clean
+	toColumn: LocalDateTable_6808ddc5-0862-4e0c-bb9b-305987f593e1.Date
+
+relationship AutoDetected_2f22dc09-7f9d-4854-aed0-ef0d90964efb
+	fromColumn: Fact_Sales.datekey_std
+	toColumn: Dim_Date.datekey_std
+
+relationship AutoDetected_2d0f53b7-df60-4c2d-8cfa-d7a3ef95d628
+	fromColumn: Fact_Sales.product_key
+	toColumn: Dim_Product.product_key
+
+relationship AutoDetected_1f13c431-c695-4b01-984b-603a7d0306b6
+	fromColumn: Fact_Sales.store_key
+	toColumn: Dim_Store.store_key
+

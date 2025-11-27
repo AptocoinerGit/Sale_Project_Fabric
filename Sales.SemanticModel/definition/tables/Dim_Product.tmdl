@@ -1,0 +1,75 @@
+table Dim_Product
+	lineageTag: 53721254-babd-4135-a0e3-4e8ec1593180
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: aae17642-8a46-4b31-bd08-96efe82b0c6d
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: cfc3429b-f4e2-4ce0-9249-9389f5014b12
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 20d69d8f-2c86-4fe1-a77e-c131aca4f630
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: b4bec335-8776-4cfd-9923-bafed4948e5b
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column subcategory
+		dataType: string
+		lineageTag: 33077e83-b219-4960-bbb3-ed2f1c3c6e5d
+		summarizeBy: none
+		sourceColumn: subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_price
+		dataType: double
+		lineageTag: 7df98e4e-0884-4e4a-995d-64e77bf9e081
+		summarizeBy: none
+		sourceColumn: cost_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column selling_price
+		dataType: double
+		lineageTag: 0acb4fcf-c8db-46ec-8b17-f749e8a38041
+		summarizeBy: none
+		sourceColumn: selling_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Dim_Product = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ify3w4vfenoerjlnbs6kttu5ey-jsf6q5fe7biujfpbactceeurai.datawarehouse.fabric.microsoft.com", "Sales_warehouse"),
+				    dbo_Dim_Product = Source{[Schema="dbo",Item="Dim_Product"]}[Data]
+				in
+				    dbo_Dim_Product
+
+	annotation PBI_ResultType = Table
+

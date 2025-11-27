@@ -1,0 +1,219 @@
+table measure_table
+	lineageTag: c217996b-ad63-4466-8e8c-688b58915b92
+
+	measure 'Total Revenue' = SUM(fact_sales[revenue])
+		lineageTag: dc130d4b-f737-499d-b565-54ae13d5e3b6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Cost' = SUM(fact_sales[cost])
+		lineageTag: b03ce5c6-fdf0-404a-899f-fb87b9d4fef2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Profit' = SUM(fact_sales[profit])
+		lineageTag: 41b54bd2-8d7e-466c-bd51-cc80957539f6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Total_quanity = SUM(Fact_Sales[quantity])
+		formatString: 0
+		lineageTag: 2accaf8f-6282-417a-a7ca-3afe27bc4b32
+
+	measure Total_margin = DIVIDE([Total Profit],[Total Revenue],0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: add876d5-29a9-4885-87f4-76e82c41e8d8
+
+	measure Year = ```
+			SELECTEDVALUE(dim_date[year_std] )
+			
+			```
+		formatString: 0
+		lineageTag: 91773f4b-e98c-45e3-a32e-0b4a4daee0da
+
+	measure Month = ```
+			SELECTEDVALUE(Dim_Date[month_name_std])
+			
+			```
+		lineageTag: 578caa67-2fc7-4ebf-94bf-2e2e29642343
+
+	measure 'Revenue PY' = ```
+			CALCULATE([Total Revenue], DATEADD(dim_date[date_clean], -1, YEAR))
+			
+			```
+		lineageTag: 78b4ea8d-6946-4ee8-b363-c1531a0be8a6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue Growth %' = ```
+			DIVIDE([Total Revenue] - [Revenue PY], [Revenue PY])
+			
+			```
+		lineageTag: 49ce7a5d-4f8d-43f0-8b42-939286d08365
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue MOM' = ```
+			
+			    [Total Revenue] -
+			    CALCULATE([Total Revenue], DATEADD(Dim_Date[date_clean], -1, MONTH))
+			
+			```
+		lineageTag: c1f98710-aaa3-4259-ac85-0f5f0b3751a2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue MOM %' = ```
+			
+			    DIVIDE([Revenue MOM],
+			           CALCULATE([Total Revenue], DATEADD(Dim_Date[date_clean], -1, MONTH)),
+			           0
+			    )
+			```
+		lineageTag: 640a9270-df98-4d87-b61e-3007ca8e8966
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue per Unit' = ```
+			DIVIDE([Total Revenue], [Total Qty], 0)
+			
+			```
+		lineageTag: 7be83f76-d022-417b-9276-66fc85979bc7
+
+	measure 'Total Qty' = SUM(Fact_Sales[quantity])
+		formatString: 0
+		lineageTag: 4cc23cc5-98f2-4542-a8ee-a5cffe152615
+
+	measure 'selling price' = SUM(Dim_Product[selling_price])
+		lineageTag: 0abbbe9c-f5e1-480d-8957-50acfb409126
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Transaction Value' = [Total Revenue] / [Total Qty]
+		lineageTag: 67c90675-338e-48bb-bc3b-ee68d0967b59
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Previous Month Revenue' = ```
+			
+			CALCULATE(
+			    [Total Revenue],
+			    DATEADD(Dim_Date[date_clean], -1, MONTH)
+			)
+			
+			```
+		lineageTag: 06369f08-4c8a-4ce3-9155-496521f34961
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MoM Revenue % Change' = ```
+			
+			DIVIDE(
+			    [Total Revenue] - [Previous Month Revenue],
+			    [Previous Month Revenue]
+			    ,+0
+			)
+			
+			```
+		lineageTag: ce46ed94-1204-4c52-973e-6f9c0f2d3014
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Declining Trend' = ```
+			
+			IF([MoM Revenue % Change] < 0, "Declining", "Not Declining")
+			
+			```
+		lineageTag: 5a4b0df0-1e42-4b9a-890c-88605b704114
+
+	measure 'Current Year Revenue' = ```
+			
+			CALCULATE(
+			    [Total Revenue],
+			    YEAR(Dim_Date[date_clean]) = YEAR(TODAY())
+			)
+			
+			```
+		lineageTag: c8f06c31-0003-4486-b645-bc561a8208c6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure IsUnderperforming = ```
+			
+			VAR AvgRevenue = CALCULATE([Total Revenue], ALL(Dim_Store[store_name]))
+			RETURN
+			IF(
+			    CALCULATE([Total Revenue]) < AvgRevenue,
+			    1,
+			    0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 57e74b40-885e-4133-b31d-77552fadb29a
+
+	measure ConsistentlyUnderperforming = ```
+			
+			IF(
+			    COUNTROWS(
+			        FILTER(
+			            VALUES(Dim_Date[month_name_std]),
+			            [IsUnderperforming] = 1
+			        )
+			    ) = DISTINCTCOUNT(Dim_Date[month_name_std]),
+			    "✅Yes",
+			    "❌No"
+			)
+			
+			```
+		lineageTag: 7455fbc7-eae1-4cbe-a037-ac2fed31b062
+
+	measure 'Profit Margin %' = ```
+			DIVIDE([Total Profit], [selling price], 0)
+			
+			```
+		lineageTag: 50a8c3eb-1b7b-4951-8cdc-f740666353c8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Margin Issue' = ```
+			
+			IF([Profit Margin %] < 0.10, "⚠ Underpriced", "✔ Healthy")
+			
+			```
+		lineageTag: 1048c243-14d1-418c-b6ed-057ef37255fc
+
+	measure 'Rank Category By Region' = ```
+			
+			VAR CurRegion =
+			    SELECTEDVALUE ( Dim_Store[region] )         -- current region in the visual
+			RETURN
+			RANKX (
+			    ALL ( Dim_Product[category] ),             -- all categories (one table only)
+			    CALCULATE ( [Total Revenue], Dim_Store[region] = CurRegion ),
+			    ,
+			    DESC,
+			    DENSE
+			)
+			
+			```
+		formatString: 0
+		lineageTag: a68bdecf-b941-456f-8087-b34a51e2f12f
+
+	column Column
+		formatString: 0
+		lineageTag: 922aa14a-295f-4b35-8460-3a26a3c471f5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition measure_table = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = f6e2987f6f3f48c0a7c5abf0a3434dbc
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

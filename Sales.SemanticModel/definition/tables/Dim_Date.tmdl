@@ -1,0 +1,84 @@
+table Dim_Date
+	lineageTag: b445444e-95ac-4c83-a85c-b738d73cd0b6
+
+	column Date_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: 8dec1603-3d23-4a39-9da8-b404722bf04f
+		summarizeBy: count
+		sourceColumn: Date_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column datekey_std
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e43b731-c731-47a5-b0f7-753f543ac642
+		summarizeBy: none
+		sourceColumn: datekey_std
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_clean
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0918bfa1-3706-4a95-b6bc-3af8a1a5f4d2
+		summarizeBy: none
+		sourceColumn: date_clean
+
+		variation Variation
+			isDefault
+			relationship: 8437026d-20b7-4665-880f-4b219786c7bb
+			defaultHierarchy: LocalDateTable_6808ddc5-0862-4e0c-bb9b-305987f593e1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month_name_std
+		dataType: string
+		lineageTag: 6fa13a2c-c537-4560-b136-9fe313605f2a
+		summarizeBy: none
+		sourceColumn: month_name_std
+		sortByColumn: date_clean
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_num_std
+		dataType: int64
+		formatString: 0
+		lineageTag: 2557fc04-35bc-4145-814d-7e1436206090
+		summarizeBy: sum
+		sourceColumn: month_num_std
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_std
+		dataType: int64
+		formatString: 0
+		lineageTag: 145ce3a2-2dff-4475-be45-61292646cd67
+		summarizeBy: sum
+		sourceColumn: year_std
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter Number' = QUARTER(Dim_Date[date_clean])
+		formatString: 0
+		lineageTag: 3f26592b-900e-416f-836a-13c86a329ace
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Date = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ify3w4vfenoerjlnbs6kttu5ey-jsf6q5fe7biujfpbactceeurai.datawarehouse.fabric.microsoft.com", "Sales_warehouse"),
+				    dbo_Dim_Date = Source{[Schema="dbo",Item="Dim_Date"]}[Data]
+				in
+				    dbo_Dim_Date
+
+	annotation PBI_ResultType = Table
+

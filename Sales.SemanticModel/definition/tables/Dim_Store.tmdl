@@ -1,0 +1,72 @@
+table Dim_Store
+	lineageTag: 72d15fc0-29db-4c46-9406-5e0f3264bd9b
+
+	column store_key
+		dataType: int64
+		formatString: 0
+		lineageTag: fe95df89-b299-4787-8428-5ec9373aa0fc
+		summarizeBy: none
+		sourceColumn: store_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		lineageTag: e7bf84f8-5d4d-4c75-81ec-88e60f58f22a
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_name
+		dataType: string
+		lineageTag: 1413e713-ef23-4e03-b6fe-b88e54b67083
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: ae525af2-e848-45d0-b11c-82c9e1adcd9d
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 79add656-4acb-4e72-aa87-71eae10b786e
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column manager
+		dataType: string
+		lineageTag: f2c22a7b-eb44-4acc-a2da-d483417b8974
+		summarizeBy: none
+		sourceColumn: manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone
+		dataType: string
+		lineageTag: 2300c87d-5f66-4f44-9773-dd59846a5435
+		summarizeBy: none
+		sourceColumn: phone
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Store = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ify3w4vfenoerjlnbs6kttu5ey-jsf6q5fe7biujfpbactceeurai.datawarehouse.fabric.microsoft.com", "Sales_warehouse"),
+				    dbo_Dim_Store = Source{[Schema="dbo",Item="Dim_Store"]}[Data]
+				in
+				    dbo_Dim_Store
+
+	annotation PBI_ResultType = Table
+

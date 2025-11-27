@@ -1,0 +1,89 @@
+table Fact_Sales
+	lineageTag: 83fefe84-d253-4fa0-bc72-74af16213173
+
+	column sales_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d0a061b9-a008-4787-a8e2-f05f4431ffbf
+		summarizeBy: sum
+		sourceColumn: sales_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 47350557-85ec-4a0f-8e88-f2b6165d731c
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e0784e1-de13-4f46-9958-ca084711ed4a
+		summarizeBy: none
+		sourceColumn: store_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column datekey_std
+		dataType: int64
+		formatString: 0
+		lineageTag: edc1780c-846a-4774-8bbd-f0a26facfd9d
+		summarizeBy: none
+		sourceColumn: datekey_std
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 12fd3d7a-0fd0-4b62-a6fa-8a4bed324bf8
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue
+		dataType: double
+		lineageTag: e30c7641-9c4e-4639-99de-ebb1c362b314
+		summarizeBy: sum
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost
+		dataType: double
+		lineageTag: 1c239fdf-424d-4b41-a50c-39d9a56b2c92
+		summarizeBy: sum
+		sourceColumn: cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column profit
+		dataType: double
+		lineageTag: 8a1d0139-a66b-4e31-bb57-b659cc3c5d26
+		summarizeBy: sum
+		sourceColumn: profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_Sales = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ify3w4vfenoerjlnbs6kttu5ey-jsf6q5fe7biujfpbactceeurai.datawarehouse.fabric.microsoft.com", "Sales_warehouse"),
+				    dbo_Fact_Sales = Source{[Schema="dbo",Item="Fact_Sales"]}[Data]
+				in
+				    dbo_Fact_Sales
+
+	annotation PBI_ResultType = Table
+
